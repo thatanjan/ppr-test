@@ -40,3 +40,8 @@ a {
     color-scheme: dark;
   }
 }
+
+a {
+  padding: 20px;
+  text-decoration: underline;
+}

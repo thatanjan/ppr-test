@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+- PPR is the architecture
+- Cache components & 'use cache' are toolkit to implement and control PPR.
+- All pages are dynamic by default.
+<!-- 4. But you cannot use some thing like data fetching directly on the page components. but can be done through children components. -->
+- But to use uncached data like fetching data or something that blocks the page from rendering like setTimeout or use any dynamic api like cookies
+  - While using `searchParams`:
+    ```javascript
+    <Static searchParams={searchParams.then(search => search.sort)} />
+    ```
+- To make any component act as dynamic, Suspense has to be used.
+  - But if the component uses dynamic features like data fetching, then those
+    can be static or cached with 'use cache' directive.
 
-## Getting Started
+- Some or maybe all dynamic api can't be used under 'use cache' directive like cookies.
 
-First, run the development server:
+- If the component needs to be dynamic but it doesn't use any dynamic api then the `connection` function can be used. Needs to be wrapped in Suspense component
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Everything is dynamic by default. Previously or without cache components, Nextjs tried to cache everything automatically, which could lead to unexpected behavior when adding dynamic code. Like fetching data.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Does it need to be static/cached?
+  - Yes, Will it never change?
+    - yes, Use 'use cache' directive
+    - No, Use the 'use cache' with some other function like cachelife, revalidate etc..
+  - No, Don't use 'use cache'
